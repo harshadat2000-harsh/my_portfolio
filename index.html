@@ -8,8 +8,19 @@
 <title>Harshada Thakur | ServiceNow Developer</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-/* RESET */
+:root {
+  --bg: #080d18;
+  --surface: #101827;
+  --surface2: #151f31;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --blue: #38bdf8;
+  --purple: #818cf8;
+  --border: rgba(148,163,184,0.14);
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -18,217 +29,737 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: #f5f7fb;
-  color: #1e293b;
-  line-height: 1.6;
+  font-family: 'Inter', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
 }
 
-/* NAVBAR */
-header {
-  background: #0f172a;
-  color: white;
-  padding: 20px 8%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-header h2 {
-  color: #38bdf8;
-}
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-nav a {
-  color: white;
+a {
+  color: inherit;
   text-decoration: none;
-  font-size: 16px;
 }
 
-nav a:hover {
-  color: #38bdf8;
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
 }
 
-/* HERO SECTION */
-.hero {
-  padding: 70px 8%;
-  background: #e0f2fe;
+/* NAVIGATION */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8,13,24,0.88);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+  min-height: 76px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 40px;
-  min-height: 400px;
+  gap: 25px;
 }
 
-.hero-content {
-  max-width: 650px;
+.logo {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: var(--blue);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-links a {
+  color: var(--muted);
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--blue);
+}
+
+.nav-btn {
+  padding: 10px 17px;
+  border: 1px solid var(--blue);
+  border-radius: 9px;
+  color: var(--blue) !important;
+}
+
+.menu-btn {
+  display: none;
+  background: transparent;
+  color: white;
+  border: 0;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 110px 0 90px;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: #2563eb;
+  filter: blur(180px);
+  opacity: 0.17;
+  top: -150px;
+  right: -100px;
+  pointer-events: none;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  align-items: center;
+  gap: 70px;
+}
+
+.availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  color: #a7f3d0;
+  background: rgba(16,185,129,0.07);
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  background: #34d399;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #34d399;
 }
 
 .hero h1 {
-  font-size: 42px;
-  margin-bottom: 10px;
+  font-size: clamp(42px, 6vw, 72px);
+  line-height: 1.1;
+  letter-spacing: -3px;
+  margin-bottom: 20px;
 }
 
-.hero h3 {
-  color: #0369a1;
+.gradient-text {
+  background: linear-gradient(90deg, #38bdf8, #818cf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero h2 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #cbd5e1;
   margin-bottom: 20px;
-  font-size: 21px;
 }
 
 .hero p {
-  font-size: 17px;
-  margin-bottom: 20px;
+  color: var(--muted);
+  max-width: 600px;
+  font-size: 16px;
 }
 
-.profile-photo {
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 22px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #0284c7, #4f46e5);
+  color: white;
+  box-shadow: 0 8px 25px rgba(37,99,235,0.2);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(37,99,235,0.35);
+}
+
+.btn-outline {
+  border: 1px solid var(--border);
+  color: var(--text);
+  background: var(--surface);
+}
+
+.btn-outline:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+/* PROFILE */
+
+.profile-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.profile-card {
+  position: relative;
+  width: 300px;
+  height: 340px;
+  background: linear-gradient(145deg, #17243a, #0c1423);
+  border: 1px solid rgba(56,189,248,0.25);
+  border-radius: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+  transform: rotate(3deg);
+}
+
+.profile-card img {
   width: 220px;
   height: 220px;
   object-fit: cover;
   border-radius: 50%;
-  border: 5px solid white;
-  box-shadow: 0 5px 20px #00000015;
+  border: 4px solid rgba(56,189,248,0.5);
 }
 
-/* BUTTON */
-.btn {
-  display: inline-block;
-  margin-top: 15px;
-  padding: 12px 22px;
-  background: #0284c7;
-  color: white;
-  text-decoration: none;
-  border-radius: 6px;
-  transition: 0.3s;
+.profile-card .fallback {
+  display: none;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0284c7, #6366f1);
+  align-items: center;
+  justify-content: center;
+  font-size: 70px;
+  font-weight: 800;
 }
 
-.btn:hover {
-  background: #0369a1;
-  transform: translateY(-2px);
+.float-tag {
+  position: absolute;
+  padding: 12px 16px;
+  background: #17243a;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 10px 30px #0005;
 }
 
-/* GENERAL SECTION */
+.tag-one {
+  top: 30px;
+  left: -35px;
+}
+
+.tag-two {
+  bottom: 35px;
+  right: -35px;
+  color: var(--blue);
+}
+
+/* STATS */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 70px;
+}
+
+.stat {
+  padding: 23px;
+  background: rgba(16,24,39,0.75);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+}
+
+.stat h3 {
+  font-size: 30px;
+  color: var(--blue);
+}
+
+.stat p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* SECTIONS */
+
 section {
-  padding: 55px 8%;
+  padding: 95px 0;
 }
 
-section h2 {
-  margin-bottom: 25px;
-  font-size: 26px;
-  color: #0f172a;
+.section-label {
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 12px;
 }
 
-/* CARDS */
-.card {
-  background: white;
-  padding: 25px;
-  margin-bottom: 20px;
+.section-title {
+  font-size: clamp(30px, 4vw, 44px);
+  letter-spacing: -1.5px;
+  margin-bottom: 15px;
+}
+
+.section-desc {
+  color: var(--muted);
+  max-width: 650px;
+  margin-bottom: 45px;
+}
+
+/* ABOUT */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 30px;
+}
+
+.panel h3 {
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.panel p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.about-points {
+  display: grid;
+  gap: 16px;
+}
+
+.about-point {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+.point-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: rgba(56,189,248,0.1);
   border-radius: 10px;
-  box-shadow: 0 4px 15px #00000008;
-}
-
-.card h3 {
-  color: #0369a1;
-  margin-bottom: 10px;
-}
-
-.card ul {
-  padding-left: 20px;
-  margin-top: 10px;
+  color: var(--blue);
 }
 
 /* SKILLS */
-.skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
 }
 
-.skills span {
-  background: white;
-  padding: 10px 16px;
-  border-radius: 6px;
-  border: 1px solid #dbeafe;
+.skill-card {
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
   transition: 0.3s;
 }
 
-.skills span:hover {
-  background: #e0f2fe;
-  border-color: #0284c7;
+.skill-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(56,189,248,0.5);
+  background: var(--surface2);
 }
 
-/* PROJECT */
+.skill-card .icon {
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.skill-card h3 {
+  font-size: 15px;
+  margin-bottom: 7px;
+}
+
+.skill-card p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* EXPERIENCE */
+
+.timeline {
+  border-left: 1px solid rgba(56,189,248,0.3);
+  margin-left: 10px;
+  padding-left: 30px;
+  display: grid;
+  gap: 25px;
+}
+
+.timeline-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 27px;
+}
+
+.timeline-card::before {
+  content: "";
+  position: absolute;
+  left: -37px;
+  top: 30px;
+  width: 12px;
+  height: 12px;
+  background: var(--blue);
+  border-radius: 50%;
+  box-shadow: 0 0 15px rgba(56,189,248,0.5);
+}
+
+.timeline-card h3 {
+  font-size: 19px;
+}
+
+.timeline-card .date {
+  color: var(--blue);
+  font-size: 12px;
+  margin: 5px 0 15px;
+}
+
+.timeline-card p,
+.timeline-card li {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.timeline-card ul {
+  padding-left: 20px;
+  margin-top: 12px;
+}
+
+/* PROJECTS */
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
 .project-card {
-  border-left: 4px solid #0284c7;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  transition: 0.3s;
 }
 
-.project-card p {
+.project-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(56,189,248,0.4);
+}
+
+.project-visual {
+  height: 190px;
+  background:
+    radial-gradient(circle at 20% 20%, #2563eb55, transparent 40%),
+    linear-gradient(135deg, #17243a, #0b1220);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
+
+.project-window {
+  width: 100%;
+  max-width: 300px;
+  padding: 18px;
+  border-radius: 12px;
+  background: #0b1220;
+  border: 1px solid #334155;
+  transform: rotate(-2deg);
+}
+
+.window-dots {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 15px;
+}
+
+.window-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #64748b;
+}
+
+.window-line {
+  height: 7px;
+  background: #26364e;
+  border-radius: 5px;
+  margin: 9px 0;
+}
+
+.window-line.blue {
+  background: linear-gradient(90deg, #0284c7, #6366f1);
+  width: 65%;
+}
+
+.project-content {
+  padding: 25px;
+}
+
+.project-content h3 {
+  font-size: 20px;
   margin-bottom: 10px;
 }
 
-/* CONTACT */
-.contact a {
-  color: #0284c7;
-  text-decoration: none;
+.project-content p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 18px;
 }
 
-.contact a:hover {
-  text-decoration: underline;
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.tags span {
+  font-size: 11px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: #7dd3fc;
+  background: rgba(56,189,248,0.09);
+  border: 1px solid rgba(56,189,248,0.12);
+}
+
+.project-link {
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* CONTACT */
+
+.contact-box {
+  text-align: center;
+  padding: 60px 30px;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at top right, #2563eb33, transparent 45%),
+    var(--surface);
+  border: 1px solid var(--border);
+}
+
+.contact-box h2 {
+  font-size: clamp(30px, 4vw, 45px);
+  margin-bottom: 15px;
+}
+
+.contact-box p {
+  color: var(--muted);
+  max-width: 550px;
+  margin: 0 auto 25px;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
 }
 
 /* FOOTER */
+
 footer {
-  background: #0f172a;
-  color: white;
+  padding: 25px 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
   text-align: center;
-  padding: 20px;
 }
 
-/* MOBILE RESPONSIVE */
-@media (max-width: 768px) {
+/* MOBILE */
 
-  header {
-    flex-direction: column;
+@media (max-width: 850px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
     text-align: center;
+    gap: 50px;
   }
 
-  nav {
+  .hero p {
+    margin: auto;
+  }
+
+  .hero-buttons {
     justify-content: center;
-    gap: 12px;
   }
 
-  nav a {
-    font-size: 14px;
+  .profile-wrap {
+    order: -1;
+  }
+
+  .profile-card {
+    width: 250px;
+    height: 280px;
+  }
+
+  .profile-card img,
+  .profile-card .fallback {
+    width: 180px;
+    height: 180px;
+  }
+
+  .float-tag {
+    font-size: 11px;
+  }
+
+  .tag-one {
+    left: 0;
+  }
+
+  .tag-two {
+    right: 0;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    min-height: 68px;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 15px 0 22px;
+    gap: 18px;
+  }
+
+  .nav-links.active {
+    display: flex;
   }
 
   .hero {
-    flex-direction: column-reverse;
-    text-align: center;
-    padding: 45px 6%;
+    padding: 65px 0;
   }
 
   .hero h1 {
-    font-size: 32px;
+    letter-spacing: -2px;
   }
 
-  .profile-photo {
-    width: 170px;
-    height: 170px;
+  .hero h2 {
+    font-size: 18px;
+  }
+
+  .stats {
+    gap: 10px;
+    margin-top: 50px;
+  }
+
+  .stat {
+    padding: 15px 10px;
+  }
+
+  .stat h3 {
+    font-size: 23px;
+  }
+
+  .stat p {
+    font-size: 10px;
   }
 
   section {
-    padding: 40px 6%;
+    padding: 65px 0;
   }
 
+  .about-grid,
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    padding: 22px;
+  }
+
+  .skills-grid {
+    gap: 12px;
+  }
+
+  .skill-card {
+    padding: 16px;
+  }
+
+  .timeline {
+    padding-left: 22px;
+  }
+
+  .timeline-card {
+    padding: 20px;
+  }
+
+  .timeline-card::before {
+    left: -29px;
+  }
+
+  .contact-box {
+    padding: 40px 20px;
+  }
 }
 
 </style>
@@ -236,227 +767,467 @@ footer {
 
 <body>
 
-<!-- NAVIGATION -->
 <header>
+  <div class="container navbar">
 
-  <h2>Harshada Thakur</h2>
+    <a href="#home" class="logo">
+      Harshada<span>.</span>
+    </a>
 
-  <nav>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#experience">Experience</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-  </nav>
+    <button class="menu-btn" id="menuBtn"
+            aria-label="Toggle navigation">☰</button>
 
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact" class="nav-btn">Contact Me ↗</a>
+    </nav>
+
+  </div>
 </header>
 
 <!-- HERO -->
-<div class="hero">
 
-  <div class="hero-content">
+<main id="home">
 
-    <h1>Hello, I'm Harshada</h1>
+<div class="container hero">
 
-    <h3>ServiceNow Developer | ITSM | HRSD</h3>
+  <div class="hero-grid">
 
-    <p>
-      ServiceNow Developer with experience in ITSM,
-      HRSD, Service Portal, Flow Designer and custom
-      application development. I enjoy building
-      practical solutions that improve business workflows.
-    </p>
+    <div>
 
-    <a class="btn" href="#projects">
-      View My Projects
-    </a>
+      <div class="availability">
+        <span class="dot"></span>
+        Available for ServiceNow opportunities
+      </div>
 
-    <a class="btn" href="#contact">
-      Contact Me
-    </a>
+      <h1>
+        Hi, I'm <br>
+        <span class="gradient-text">Harshada Thakur</span>
+      </h1>
+
+      <h2>ServiceNow Developer</h2>
+
+      <p>
+        I build practical ServiceNow solutions using ITSM,
+        HRSD, Service Portal and Flow Designer. I enjoy
+        developing applications, automating workflows and
+        solving real business problems.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary">
+          Explore My Work ↗
+        </a>
+
+        <a href="Harshada_Thakur_ServiceNow_Developer.pdf"
+           class="btn btn-outline" target="_blank">
+          Download Resume ↓
+        </a>
+      </div>
+
+    </div>
+
+    <div class="profile-wrap">
+
+      <div class="profile-card">
+
+        <img src="profile.jpg"
+             alt="Harshada Thakur"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+
+        <div class="fallback">HT</div>
+
+      </div>
+
+      <div class="float-tag tag-one">
+        ⚙ ServiceNow Developer
+      </div>
+
+      <div class="float-tag tag-two">
+        ITSM · HRSD
+      </div>
+
+    </div>
 
   </div>
 
-  <!-- Upload your photo as profile.jpg -->
-  <img src="profile.jpg"
-       alt="Harshada Thakur"
-       class="profile-photo">
+  <div class="stats">
+
+    <div class="stat">
+      <h3>4.5+</h3>
+      <p>Years in IT</p>
+    </div>
+
+    <div class="stat">
+      <h3>2.6+</h3>
+      <p>Years ServiceNow</p>
+    </div>
+
+    <div class="stat">
+      <h3>ITSM</h3>
+      <p>Core Expertise</p>
+    </div>
+
+  </div>
 
 </div>
 
 <!-- ABOUT -->
+
 <section id="about">
+<div class="container">
 
-  <h2>About Me</h2>
+  <div class="section-label">About Me</div>
+  <h2 class="section-title">Turning ideas into<br>
+    <span class="gradient-text">digital solutions.</span>
+  </h2>
 
-  <div class="card">
+  <p class="section-desc">
+    A little about my background and what I bring to a team.
+  </p>
 
-    <p>
-      I am an IT professional with experience in
-      ServiceNow development and technical support.
-      My skills include configuring ServiceNow
-      applications, developing client-side and
-      server-side scripts, and automating workflows.
-    </p>
+  <div class="about-grid">
+
+    <div class="panel">
+      <h3>Who I Am</h3>
+      <p>
+        I'm an IT professional focused on ServiceNow
+        development and application support. I work with
+        business requirements to create, configure and
+        maintain solutions that make everyday processes
+        easier and more efficient.
+      </p>
+      <br>
+      <p>
+        My interests include ITSM, HRSD, custom application
+        development, workflow automation and integrations.
+      </p>
+    </div>
+
+    <div class="panel">
+      <h3>What I Bring</h3>
+
+      <div class="about-points">
+
+        <div class="about-point">
+          <div class="point-icon">⚙</div>
+          ServiceNow Application Development
+        </div>
+
+        <div class="about-point">
+          <div class="point-icon">⇄</div>
+          Workflow Automation & Integrations
+        </div>
+
+        <div class="about-point">
+          <div class="point-icon">⌘</div>
+          Troubleshooting & RCA
+        </div>
+
+        <div class="about-point">
+          <div class="point-icon">✓</div>
+          Testing & Quality Improvements
+        </div>
+
+      </div>
+    </div>
 
   </div>
 
+</div>
 </section>
 
 <!-- SKILLS -->
+
 <section id="skills">
+<div class="container">
 
-  <h2>Technical Skills</h2>
+  <div class="section-label">My Expertise</div>
+  <h2 class="section-title">Technical Skills</h2>
 
-  <div class="skills">
+  <p class="section-desc">
+    Technologies and ServiceNow capabilities I work with.
+  </p>
 
-    <span>ITSM</span>
-    <span>HRSD</span>
-    <span>Service Portal</span>
-    <span>Business Rules</span>
-    <span>Client Scripts</span>
-    <span>UI Policies</span>
-    <span>UI Actions</span>
-    <span>Script Includes</span>
-    <span>Flow Designer</span>
-    <span>REST API</span>
-    <span>SOAP</span>
-    <span>JavaScript</span>
-    <span>Glide API</span>
-    <span>IntegrationHub</span>
-    <span>Service Catalog</span>
+  <div class="skills-grid">
+
+    <div class="skill-card">
+      <div class="icon">☁</div>
+      <h3>ITSM</h3>
+      <p>Incident, Problem, Change, Request</p>
+    </div>
+
+    <div class="skill-card">
+      <div class="icon">♙</div>
+      <h3>HRSD</h3>
+      <p>HR Cases, Employee Workflows</p>
+    </div>
+
+    <div class="skill-card">
+      <div class="icon">⌘</div>
+      <h3>Service Portal</h3>
+      <p>Widgets, Client & Server Scripts</p>
+    </div>
+
+    <div class="skill-card">
+      <div class="icon">⚡</div>
+      <h3>Flow Designer</h3>
+      <p>Automation, Approvals, Notifications</p>
+    </div>
+
+    <div class="skill-card">
+      <div class="icon">JS</div>
+      <h3>JavaScript</h3>
+      <p>Client Scripts, Business Rules</p>
+    </div>
+
+    <div class="skill-card">
+      <div class="icon">⇄</div>
+      <h3>Integrations</h3>
+      <p>REST API, SOAP</p>
+    </div>
+
+    <div class="skill-card">
+      <div class="icon">▣</div>
+      <h3>Service Catalog</h3>
+      <p>Catalog Items, Record Producers</p>
+    </div>
+
+    <div class="skill-card">
+      <div class="icon">⌁</div>
+      <h3>Glide API</h3>
+      <p>GlideRecord, GlideSystem</p>
+    </div>
 
   </div>
 
+</div>
 </section>
 
 <!-- EXPERIENCE -->
+
 <section id="experience">
+<div class="container">
 
-  <h2>Work Experience</h2>
+  <div class="section-label">Career Journey</div>
+  <h2 class="section-title">Work Experience</h2>
 
-  <div class="card">
+  <p class="section-desc">
+    My professional experience in IT and ServiceNow.
+  </p>
 
-    <h3>ServiceNow Developer</h3>
+  <div class="timeline">
 
-    <p>Company Name | Duration</p>
+    <div class="timeline-card">
+      <h3>ServiceNow Developer</h3>
+      <div class="date">2.6 Years Relevant Experience</div>
 
-    <ul>
-      <li>Developed and maintained ServiceNow applications.</li>
-      <li>Created Business Rules and Client Scripts.</li>
-      <li>Configured workflows using Flow Designer.</li>
-      <li>Worked on ITSM and HRSD requirements.</li>
-      <li>Performed testing and troubleshooting.</li>
-    </ul>
+      <p>
+        ServiceNow development, configuration and
+        application maintenance.
+      </p>
+
+      <ul>
+        <li>Developed Business Rules and Client Scripts.</li>
+        <li>Configured UI Policies and UI Actions.</li>
+        <li>Worked with ITSM and HRSD requirements.</li>
+        <li>Created workflows using Flow Designer.</li>
+        <li>Performed testing, debugging and issue resolution.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-card">
+      <h3>Software Support Engineer</h3>
+      <div class="date">Previous IT Experience</div>
+
+      <p>
+        Application support, troubleshooting and
+        technical issue resolution.
+      </p>
+
+      <ul>
+        <li>Investigated application incidents.</li>
+        <li>Performed SQL-based troubleshooting.</li>
+        <li>Supported testing and regression activities.</li>
+        <li>Worked on root cause analysis and SLA tracking.</li>
+      </ul>
+    </div>
 
   </div>
 
-  <div class="card">
-
-    <h3>Software Support Engineer</h3>
-
-    <p>Previous Company | Duration</p>
-
-    <ul>
-      <li>Provided technical support and issue resolution.</li>
-      <li>Performed SQL troubleshooting and RCA.</li>
-      <li>Worked with incident and change management.</li>
-      <li>Supported application testing and maintenance.</li>
-    </ul>
-
-  </div>
-
+</div>
 </section>
 
 <!-- PROJECTS -->
+
 <section id="projects">
+<div class="container">
 
-  <h2>My Projects</h2>
+  <div class="section-label">Featured Work</div>
+  <h2 class="section-title">Projects I've Built</h2>
 
-  <div class="card project-card">
+  <p class="section-desc">
+    Practical applications showcasing my ServiceNow
+    development and problem-solving skills.
+  </p>
 
-    <h3>Coastal Restaurant Billing System</h3>
+  <div class="projects-grid">
 
-    <p>
-      Developed a custom ServiceNow application
-      for restaurant order management, menu
-      management, billing and analytics.
-    </p>
+    <div class="project-card">
 
-    <p>
-      <strong>Technologies:</strong>
-      ServiceNow, Service Portal, JavaScript,
-      GlideRecord
-    </p>
+      <div class="project-visual">
+        <div class="project-window">
+          <div class="window-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="window-line blue"></div>
+          <div class="window-line"></div>
+          <div class="window-line"></div>
+          <div class="window-line blue"></div>
+        </div>
+      </div>
+
+      <div class="project-content">
+
+        <h3>Coastal Restaurant Billing System</h3>
+
+        <p>
+          A custom ServiceNow application for restaurant
+          order management, menu maintenance, billing,
+          payment tracking and analytics dashboard.
+        </p>
+
+        <div class="tags">
+          <span>ServiceNow</span>
+          <span>Service Portal</span>
+          <span>JavaScript</span>
+          <span>GlideRecord</span>
+        </div>
+
+        <a href="#" class="project-link">
+          Custom Application ↗
+        </a>
+
+      </div>
+    </div>
+
+    <div class="project-card">
+
+      <div class="project-visual">
+        <div class="project-window">
+          <div class="window-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="window-line blue"></div>
+          <div class="window-line"></div>
+          <div class="window-line blue"></div>
+          <div class="window-line"></div>
+        </div>
+      </div>
+
+      <div class="project-content">
+
+        <h3>Employee Onboarding Workflow</h3>
+
+        <p>
+          An HR onboarding workflow concept with
+          employee tasks, approvals, notifications
+          and automated assignment.
+        </p>
+
+        <div class="tags">
+          <span>HRSD</span>
+          <span>Flow Designer</span>
+          <span>Service Catalog</span>
+        </div>
+
+        <a href="#contact" class="project-link">
+          Discuss Project ↗
+        </a>
+
+      </div>
+    </div>
 
   </div>
 
-  <div class="card project-card">
-
-    <h3>Employee Onboarding Application</h3>
-
-    <p>
-      Designed an onboarding workflow with
-      employee tasks, approvals, notifications
-      and automated assignment.
-    </p>
-
-    <p>
-      <strong>Technologies:</strong>
-      HRSD, Flow Designer, Service Catalog
-    </p>
-
-  </div>
-
+</div>
 </section>
 
 <!-- CONTACT -->
-<section id="contact" class="contact">
 
-  <h2>Contact Me</h2>
+<section id="contact">
+<div class="container">
 
-  <div class="card">
+  <div class="contact-box">
 
-    <p>
-      Email:
-      <a href="mailto:YOUR_EMAIL">
-        YOUR_EMAIL
-      </a>
-    </p>
+    <div class="section-label">Let's Connect</div>
 
-    <p>
-      LinkedIn:
-      <a href="YOUR_LINKEDIN_URL" target="_blank">
-        My LinkedIn Profile
-      </a>
-    </p>
+    <h2>
+      Let's build something<br>
+      <span class="gradient-text">meaningful together.</span>
+    </h2>
 
     <p>
-      GitHub:
-      <a href="YOUR_GITHUB_URL" target="_blank">
-        My GitHub Profile
-      </a>
+      I'm interested in ServiceNow Developer opportunities
+      and collaborating on practical platform solutions.
+      Feel free to reach out.
     </p>
 
-    <a class="btn"
-       href="Harshada_Thakur_ServiceNow_Developer.pdf"
-       target="_blank">
-      Download Resume
-    </a>
+    <div class="contact-links">
+
+      <a href="mailto:YOUR_EMAIL"
+         class="btn btn-primary">
+        ✉ Email Me
+      </a>
+
+      <a href="https://www.linkedin.com/in/harshada-b7260b18a/"
+         target="_blank"
+         class="btn btn-outline">
+        LinkedIn ↗
+      </a>
+
+      <a href="https://github.com/harshadat2000-harsh"
+         target="_blank"
+         class="btn btn-outline">
+        GitHub ↗
+      </a>
+
+    </div>
 
   </div>
 
+</div>
 </section>
 
-<!-- FOOTER -->
+</main>
+
 <footer>
-
-  <p>
-    © 2026 Harshada Thakur |
-    ServiceNow Developer
-  </p>
-
+<div class="container">
+  © <span id="year"></span> Harshada Thakur.
+  Designed with passion and built with HTML & CSS.
+</div>
 </footer>
+
+<script>
+  const menuBtn = document.getElementById("menuBtn");
+  const navLinks = document.getElementById("navLinks");
+
+  menuBtn.addEventListener("click", function() {
+    navLinks.classList.toggle("active");
+  });
+
+  document.querySelectorAll(".nav-links a").forEach(function(link) {
+    link.addEventListener("click", function() {
+      navLinks.classList.remove("active");
+    });
+  });
+
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
 
 </body>
 </html>
