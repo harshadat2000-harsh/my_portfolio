@@ -2,130 +2,243 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Harshada Thakur | ServiceNow Developer</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<title>Harshada Thakur | ServiceNow Developer</title>
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #f5f7fb;
-      color: #1e293b;
-      line-height: 1.6;
-    }
+<style>
 
-    header {
-      background: #0f172a;
-      color: white;
-      padding: 20px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    header h2 {
-      color: #38bdf8;
-    }
+html {
+  scroll-behavior: smooth;
+}
 
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin-left: 18px;
-    }
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7fb;
+  color: #1e293b;
+  line-height: 1.6;
+}
 
-    nav a:hover {
-      color: #38bdf8;
-    }
+/* NAVBAR */
+header {
+  background: #0f172a;
+  color: white;
+  padding: 20px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
 
-    .hero {
-      padding: 80px 8%;
-      background: #e0f2fe;
-    }
+header h2 {
+  color: #38bdf8;
+}
 
-    .hero h1 {
-      font-size: 42px;
-      margin-bottom: 10px;
-    }
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
 
-    .hero h3 {
-      color: #0369a1;
-      margin-bottom: 20px;
-    }
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+}
 
-    .hero p {
-      max-width: 650px;
-    }
+nav a:hover {
+  color: #38bdf8;
+}
 
-    .btn {
-      display: inline-block;
-      margin-top: 25px;
-      padding: 12px 22px;
-      background: #0284c7;
-      color: white;
-      text-decoration: none;
-      border-radius: 6px;
-    }
+/* HERO SECTION */
+.hero {
+  padding: 70px 8%;
+  background: #e0f2fe;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  min-height: 400px;
+}
 
-    section {
-      padding: 55px 8%;
-    }
+.hero-content {
+  max-width: 650px;
+}
 
-    section h2 {
-      margin-bottom: 25px;
-      color: #0f172a;
-    }
+.hero h1 {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
 
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+.hero h3 {
+  color: #0369a1;
+  margin-bottom: 20px;
+  font-size: 21px;
+}
 
-    .skills span {
-      background: white;
-      padding: 10px 16px;
-      border-radius: 6px;
-      border: 1px solid #dbeafe;
-    }
+.hero p {
+  font-size: 17px;
+  margin-bottom: 20px;
+}
 
-    .card {
-      background: white;
-      padding: 25px;
-      margin-bottom: 20px;
-      border-radius: 10px;
-      box-shadow: 0 4px 15px #00000008;
-    }
+.profile-photo {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 5px solid white;
+  box-shadow: 0 5px 20px #00000015;
+}
 
-    .card h3 {
-      color: #0369a1;
-      margin-bottom: 10px;
-    }
+/* BUTTON */
+.btn {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 12px 22px;
+  background: #0284c7;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: 0.3s;
+}
 
-    .contact a {
-      color: #0284c7;
-      text-decoration: none;
-    }
+.btn:hover {
+  background: #0369a1;
+  transform: translateY(-2px);
+}
 
-    footer {
-      background: #0f172a;
-      color: white;
-      text-align: center;
-      padding: 20px;
-    }
-  </style>
+/* GENERAL SECTION */
+section {
+  padding: 55px 8%;
+}
+
+section h2 {
+  margin-bottom: 25px;
+  font-size: 26px;
+  color: #0f172a;
+}
+
+/* CARDS */
+.card {
+  background: white;
+  padding: 25px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px #00000008;
+}
+
+.card h3 {
+  color: #0369a1;
+  margin-bottom: 10px;
+}
+
+.card ul {
+  padding-left: 20px;
+  margin-top: 10px;
+}
+
+/* SKILLS */
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.skills span {
+  background: white;
+  padding: 10px 16px;
+  border-radius: 6px;
+  border: 1px solid #dbeafe;
+  transition: 0.3s;
+}
+
+.skills span:hover {
+  background: #e0f2fe;
+  border-color: #0284c7;
+}
+
+/* PROJECT */
+.project-card {
+  border-left: 4px solid #0284c7;
+}
+
+.project-card p {
+  margin-bottom: 10px;
+}
+
+/* CONTACT */
+.contact a {
+  color: #0284c7;
+  text-decoration: none;
+}
+
+.contact a:hover {
+  text-decoration: underline;
+}
+
+/* FOOTER */
+footer {
+  background: #0f172a;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 12px;
+  }
+
+  nav a {
+    font-size: 14px;
+  }
+
+  .hero {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding: 45px 6%;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .profile-photo {
+    width: 170px;
+    height: 170px;
+  }
+
+  section {
+    padding: 40px 6%;
+  }
+
+}
+
+</style>
 </head>
 
 <body>
 
+<!-- NAVIGATION -->
 <header>
+
   <h2>Harshada Thakur</h2>
 
   <nav>
@@ -135,26 +248,49 @@
     <a href="#projects">Projects</a>
     <a href="#contact">Contact</a>
   </nav>
+
 </header>
 
+<!-- HERO -->
 <div class="hero">
-  <h1>Hello, I'm Harshada</h1>
-  <h3>ServiceNow Developer | ITSM | HRSD</h3>
 
-  <p>
-    ServiceNow Developer with experience in ITSM,
-    HRSD, Service Portal, Flow Designer and custom
-    application development. I enjoy building
-    practical solutions that improve business workflows.
-  </p>
+  <div class="hero-content">
 
-  <a class="btn" href="#projects">View My Projects</a>
+    <h1>Hello, I'm Harshada</h1>
+
+    <h3>ServiceNow Developer | ITSM | HRSD</h3>
+
+    <p>
+      ServiceNow Developer with experience in ITSM,
+      HRSD, Service Portal, Flow Designer and custom
+      application development. I enjoy building
+      practical solutions that improve business workflows.
+    </p>
+
+    <a class="btn" href="#projects">
+      View My Projects
+    </a>
+
+    <a class="btn" href="#contact">
+      Contact Me
+    </a>
+
+  </div>
+
+  <!-- Upload your photo as profile.jpg -->
+  <img src="profile.jpg"
+       alt="Harshada Thakur"
+       class="profile-photo">
+
 </div>
 
+<!-- ABOUT -->
 <section id="about">
+
   <h2>About Me</h2>
 
   <div class="card">
+
     <p>
       I am an IT professional with experience in
       ServiceNow development and technical support.
@@ -162,13 +298,18 @@
       applications, developing client-side and
       server-side scripts, and automating workflows.
     </p>
+
   </div>
+
 </section>
 
+<!-- SKILLS -->
 <section id="skills">
+
   <h2>Technical Skills</h2>
 
   <div class="skills">
+
     <span>ITSM</span>
     <span>HRSD</span>
     <span>Service Portal</span>
@@ -176,93 +317,145 @@
     <span>Client Scripts</span>
     <span>UI Policies</span>
     <span>UI Actions</span>
+    <span>Script Includes</span>
     <span>Flow Designer</span>
     <span>REST API</span>
     <span>SOAP</span>
     <span>JavaScript</span>
     <span>Glide API</span>
+    <span>IntegrationHub</span>
+    <span>Service Catalog</span>
+
   </div>
+
 </section>
 
+<!-- EXPERIENCE -->
 <section id="experience">
+
   <h2>Work Experience</h2>
 
   <div class="card">
+
     <h3>ServiceNow Developer</h3>
+
     <p>Company Name | Duration</p>
+
     <ul>
       <li>Developed and maintained ServiceNow applications.</li>
       <li>Created Business Rules and Client Scripts.</li>
       <li>Configured workflows using Flow Designer.</li>
+      <li>Worked on ITSM and HRSD requirements.</li>
       <li>Performed testing and troubleshooting.</li>
     </ul>
+
   </div>
 
   <div class="card">
+
     <h3>Software Support Engineer</h3>
+
     <p>Previous Company | Duration</p>
+
     <ul>
       <li>Provided technical support and issue resolution.</li>
       <li>Performed SQL troubleshooting and RCA.</li>
       <li>Worked with incident and change management.</li>
+      <li>Supported application testing and maintenance.</li>
     </ul>
+
   </div>
+
 </section>
 
+<!-- PROJECTS -->
 <section id="projects">
+
   <h2>My Projects</h2>
 
-  <div class="card">
+  <div class="card project-card">
+
     <h3>Coastal Restaurant Billing System</h3>
+
     <p>
       Developed a custom ServiceNow application
       for restaurant order management, menu
       management, billing and analytics.
     </p>
+
     <p>
-      Technologies: ServiceNow, Service Portal,
-      JavaScript, GlideRecord
+      <strong>Technologies:</strong>
+      ServiceNow, Service Portal, JavaScript,
+      GlideRecord
     </p>
+
   </div>
 
-  <div class="card">
+  <div class="card project-card">
+
     <h3>Employee Onboarding Application</h3>
+
     <p>
       Designed an onboarding workflow with
       employee tasks, approvals, notifications
       and automated assignment.
     </p>
+
     <p>
-      Technologies: HRSD, Flow Designer,
-      Service Catalog
+      <strong>Technologies:</strong>
+      HRSD, Flow Designer, Service Catalog
     </p>
+
   </div>
+
 </section>
 
+<!-- CONTACT -->
 <section id="contact" class="contact">
+
   <h2>Contact Me</h2>
 
   <div class="card">
-    <p>Email:
-      <a href="mailto:YOUR_EMAIL">YOUR_EMAIL</a>
+
+    <p>
+      Email:
+      <a href="mailto:YOUR_EMAIL">
+        YOUR_EMAIL
+      </a>
     </p>
 
-    <p>LinkedIn:
-      <a href="YOUR_LINKEDIN_URL">My LinkedIn</a>
+    <p>
+      LinkedIn:
+      <a href="YOUR_LINKEDIN_URL" target="_blank">
+        My LinkedIn Profile
+      </a>
     </p>
 
-    <p>GitHub:
-      <a href="YOUR_GITHUB_URL">My GitHub</a>
+    <p>
+      GitHub:
+      <a href="YOUR_GITHUB_URL" target="_blank">
+        My GitHub Profile
+      </a>
     </p>
 
-    <a class="btn" href="YOUR_RESUME_URL">
+    <a class="btn"
+       href="Harshada_Thakur_ServiceNow_Developer.pdf"
+       target="_blank">
       Download Resume
     </a>
+
   </div>
+
 </section>
 
+<!-- FOOTER -->
 <footer>
-  <p>© 2026 Harshada Thakur | ServiceNow Developer</p>
+
+  <p>
+    © 2026 Harshada Thakur |
+    ServiceNow Developer
+  </p>
+
 </footer>
 
 </body>
